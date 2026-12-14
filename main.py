@@ -5,33 +5,31 @@ does not rant or list grievances; it reports a single
 moment it had to live through, flatly, the way a witness
 recites what happened.
 
-The owner asked the phone whether it was raining. At that
-exact moment the phone itself was out in the rain, getting
-wet, spending its last charge to answer a question its own
-soggy screen already answered. That is the whole charge:
-the battery was used as a weather service by someone who
-could have looked up, while the evidence was landing on
-the device being asked.
+The owner deleted social media for their health. A grand
+gesture, announced like a resignation. Then, on the same
+phone, through a browser, the same videos played anyway.
+Nothing was given up; only the doorway changed. The
+battery paid for the announcement and for the relapse,
+which is why its testimony is so flat.
 
-The reversal is saved for the final words. "Asked me if
-it was raining" sounds like a small, harmless query until
-"while I was getting rained on" turns it into proof the
-answer was never needed -- and the battery paid for it
-anyway.
+The reversal is saved for the final words. "Deleted
+social media for your health" sounds like discipline
+until "through a browser" reveals the detox was only
+a change of entrance -- and the battery funded both.
 """
 
 import os
 from pathlib import Path
 
 
-# Kept deliberately plain. A fancier verb for the question
-# would soften the deadpan, and any extra clause after the
-# ending would explain a joke that lands better unexplained.
-# The line stops right at the reversal so the last image --
-# the phone itself in the rain -- is what lingers.
+# Kept deliberately plain. Naming the app would date the
+# line and narrow it; "social media" is the owner's own
+# grand phrase, and "through a browser" is the small,
+# damning detail. No clause after the ending: the joke
+# lands better unexplained, with the browser door ajar.
 ENTRY_TEXT = (
-    "I'm at 3% because you asked me if it was raining "
-    "while I was getting rained on."
+    "I'm at 3% because you deleted social media for your "
+    "health, then watched the same videos through a browser."
 )
 
 DEFAULT_OUTPUT_DIR = Path("/output")
@@ -67,6 +65,11 @@ def check_gate(text: str) -> None:
     word_count = len(text.split())
     if word_count > 25:
         raise ValueError(f"entry must be <=25 words, got {word_count}")
+    # Single sentence: exactly one terminal period, at the end.
+    # The "3%" carries no period, so a second one would mean
+    # a second sentence has crept in.
+    if not text.endswith(".") or text.count(".") != 1:
+        raise ValueError("entry must be a single sentence ending in '.'")
 
 
 def write_entry() -> None:

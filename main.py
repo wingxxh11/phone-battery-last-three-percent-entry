@@ -1,30 +1,37 @@
 """What Your Phone Battery Really Thinks of You.
 
-A single sentence in the voice of a phone battery down to
-its last three percent. The line works as a deadpan witness
-statement rather than a complaint list: it names one causal
-chain the battery actually paid for, in order, and lands on
-a small physical reveal.
+One sentence from a battery sitting at three percent. It
+does not rant or list grievances; it reports a single
+moment it had to live through, flatly, the way a witness
+recites what happened.
 
-First the expensive, pointless capture -- a sunset filmed
-for a rewatch that will never happen. Then the expensive,
-ironic search -- the flashlight burning the final charge
-to hunt for a charger that was underneath the owner the
-whole time. The battery is not angry in the abstract; it
-is keeping receipts.
+The owner asked the phone whether it was raining. At that
+exact moment the phone itself was out in the rain, getting
+wet, spending its last charge to answer a question its own
+soggy screen already answered. That is the whole charge:
+the battery was used as a weather service by someone who
+could have looked up, while the evidence was landing on
+the device being asked.
+
+The reversal is saved for the final words. "Asked me if
+it was raining" sounds like a small, harmless query until
+"while I was getting rained on" turns it into proof the
+answer was never needed -- and the battery paid for it
+anyway.
 """
 
 import os
 from pathlib import Path
 
 
-# Tightened from the first draft: "burned ... all along" spent
-# words explaining the joke. The plainer "used" keeps the tone
-# deadpan, and ending flatly on "sitting on" lets the reveal
-# land without a tail. Fewer words, same witnessed chain.
+# Kept deliberately plain. A fancier verb for the question
+# would soften the deadpan, and any extra clause after the
+# ending would explain a joke that lands better unexplained.
+# The line stops right at the reversal so the last image --
+# the phone itself in the rain -- is what lingers.
 ENTRY_TEXT = (
-    "I'm at 3% because you filmed a sunset you'll never rewatch, "
-    "then used my flashlight to find the charger you were sitting on."
+    "I'm at 3% because you asked me if it was raining "
+    "while I was getting rained on."
 )
 
 DEFAULT_OUTPUT_DIR = Path("/output")
